@@ -1,15 +1,39 @@
+```
 # Dependencies
+.venv/
+venv/
 __pycache__/
-
-# Test-specific cache
-.pytest_cache/
-
-# Compiled Python files
 *.pyc
 *.pyo
 *.pyd
 
-# Environment files
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.hypothesis/
+
+# Environment
 .env
 .env.local
 *.env.*
+
+# Logs
+*.log
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+```
