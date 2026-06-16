@@ -10,7 +10,7 @@ name = "twitter-clone-2026"
 version = "0.1.0"
 description = "A microservices-based Twitter clone backend using FastAPI, Kafka, and K8s"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 license = {text = "MIT"}
 authors = [
     {name = "Your Name", email = "you@example.com"},
@@ -44,7 +44,7 @@ dependencies = [
 
     "structlog>=25.0.0", # Современное логирование
 
-    "prometheus-fastapi-instrumentator>=7.1.0",
+    "prometheus-fastapi-instrumentator>=8.0.0",
 ]
 
 [project.optional-dependencies]

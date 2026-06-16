@@ -35,7 +35,7 @@ from sqlalchemy.pool import NullPool
 
 # Переопределяем хосты для локального запуска тестов
 os.environ["POSTGRES_HOST"] = "localhost"
-os.environ["POSTGRES_PORT"] = "5433"  # Порт из docker-compose для тестов
+os.environ["POSTGRES_PORT"] = "5432"  # Стандартный порт PostgreSQL
 os.environ["REDIS_URL"] = "redis://localhost:6379/0"
 os.environ["KAFKA_BOOTSTRAP_SERVERS"] = "localhost:9092"
 
@@ -276,6 +276,18 @@ async def kafka_broker() -> AsyncGenerator[KafkaBroker, None]:
     Экземпляр KafkaBroker для тестов.
     Если используете моки — эта фикстура может не понадобиться.
     """
+    # Пропускаем создание брокера, если Kafka недоступна (например, в CI)
+    import socket
+
+    host, port = kafka_url.split(":")
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.settimeout(2)
+    result = sock.connect_ex((host, int(port)))
+    sock.close()
+
+    if result != 0:
+        pytest.skip(f"Kafka not available at {kafka_url}, skipping test")
+
     broker = KafkaBroker(kafka_url)
     await broker.start()
     yield broker
