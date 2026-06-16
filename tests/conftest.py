@@ -35,7 +35,7 @@ from sqlalchemy.pool import NullPool
 
 # Переопределяем хосты для локального запуска тестов
 os.environ["POSTGRES_HOST"] = "localhost"
-os.environ["POSTGRES_PORT"] = "5433"  # Порт из docker-compose для тестов
+os.environ["POSTGRES_PORT"] = "5432"  # Стандартный порт PostgreSQL
 os.environ["REDIS_URL"] = "redis://localhost:6379/0"
 os.environ["KAFKA_BOOTSTRAP_SERVERS"] = "localhost:9092"
 
