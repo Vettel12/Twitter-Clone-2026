@@ -137,7 +137,10 @@ app.add_middleware(CorrelationIdMiddleware)
 app.include_router(users_router)
 app.include_router(tweets_router)
 
-Instrumentator().instrument(app).expose(app)
+# Инициализируем Prometheus метрики с правильной настройкой
+Instrumentator(
+    excluded_handlers=["/metrics", "/api/docs", "/api/openapi.json", "/api/redoc"],
+).instrument(app).expose(app, endpoint="/metrics", tags=["Metrics"])
 
 # Монтируем статические файлы для фронтенда
 # Важно: монтируем на /static, чтобы не перекрыть /api/*

@@ -44,7 +44,7 @@ dependencies = [
 
     "structlog>=25.0.0", # Современное логирование
 
-    "prometheus-fastapi-instrumentator>=7.5.0",
+    "prometheus-fastapi-instrumentator>=8.0.0",
 ]
 
 [project.optional-dependencies]
